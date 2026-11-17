@@ -2,12 +2,14 @@ import java.util.Scanner;
 
 public class quiz {
     public static void main(String[] args) {
-        System.out.println("Enter 3 numbers: ");
+        System.out.print("Enter a number: ");
 
         Scanner s = new Scanner(System.in);
 
         int num1 = s.nextInt();
+        System.out.print("Enter a number: ");
         int num2 = s.nextInt();
+        System.out.print("Enter a number: ");
         int num3 = s.nextInt();
 
         if (num1 > num2 && num1 > num3) {
