@@ -72,9 +72,14 @@ public class atm {
                         System.out.println("*********************************");
                         System.out.println("* Your balance is: " + balance + "   JOD *");
                         System.out.println("*********************************");
+
+                        
                         break;
                     
                     case 2:
+                        while (again) {
+                            
+                        }
                         System.out.println("");
                         System.out.print("Enter Amount: ");
                         double deposit = input.nextDouble();
