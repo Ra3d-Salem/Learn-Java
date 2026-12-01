@@ -77,48 +77,104 @@ public class atm {
                         break;
                     
                     case 2:
-                        while (again) {
-                            
-                        }
-                        System.out.println("");
-                        System.out.print("Enter Amount: ");
-                        double deposit = input.nextDouble();
-
-                        if (deposit > 0.0) {
-                            balance = balance + deposit;
-
+                        boolean again_case2 = false;
+                        while (!again_case2) {
                             System.out.println("");
-                            System.out.println("Deposit successful! ");
-                            System.out.println("New balance is: " + balance + " JOD");
-                        } else {
-                            System.out.println("");
-                            System.out.println("Invalid amount!");
+                            System.out.print("Enter Amount: ");
+                            double deposit = input.nextDouble();
+
+                            if (deposit > 0.0) {
+                                balance = balance + deposit;
+
+                                System.out.println("");
+                                System.out.println("Deposit successful! ");
+                                System.out.println("New balance is: " + balance + " JOD");
+
+                                again_case2 = false;
+
+                                System.out.println("");
+                                System.out.println("1. Back to Menu");
+                                System.out.println("2. Exit");
+                                System.out.print("Chose: ");
+
+                                int menu_case2 = input.nextInt();
+
+                                switch (menu_case2) {
+                                    case 1:
+                                        again_case2 = false;
+                                        break;
+                                
+                                    case 2:
+                                        running = false;
+                                        break;
+                                }
+                                
+                            } else {
+                                System.out.println("");
+                                System.out.println("Invalid amount!");
+                                
+                                System.out.println("");
+                                System.out.println("1. Try again");
+                                System.out.println("2. Back to Menu");
+                                System.out.print("Chose: ");
+
+                                int again_or_menu = input.nextInt();
+
+                                switch (again_or_menu) {
+                                    case 1:
+                                        again_case2 = true;
+                                        break;
+                                
+                                    case 2:
+                                        again_case2 = false;
+                                        break;
+                                }
+                            }
                         }
+
 
                         break;
-
+                    
                     case 3:
-                        System.out.println("");
-                        System.out.print("Enter amount: ");
-                        int withdraw = input.nextInt();
+                        boolean again_case3 = false;
+                        while (again_case3) {
+                            System.out.println("");
+                            System.out.print("Enter amount: ");
+                            int withdraw = input.nextInt();
 
-                        if (withdraw > balance) {
-                            System.out.println("");
-                            System.out.println("Insufficent balance!");
-                        } else if (withdraw % 5 != 0) {
-                            System.out.println("");
-                            System.out.println("Amount must be a multiple of 5");
-                        } else if (withdraw > 500) {
-                            System.out.println("");
-                            System.out.println("Maximum withdrawal is 500 JOD");
-                        } else if (withdraw < 0) {
-                            System.out.println("");
-                            System.out.println("Amount must be greater than 0");
-                        } else {
-                            balance = balance - withdraw;
-                            System.out.println("");
-                            System.out.println("Withdrawal successful! ");
-                            System.out.println("New balance is: " + balance + " JOD");
+                            if (withdraw > balance) {
+                                System.out.println("");
+                                System.out.println("Insufficent balance!");
+
+                                again_case3 = true;
+
+                            } else if (withdraw % 5 != 0) {
+                                System.out.println("");
+                                System.out.println("Amount must be a multiple of 5");
+
+                                again_case3 = true;
+
+                            } else if (withdraw > 500) {
+                                System.out.println("");
+                                System.out.println("Maximum withdrawal is 500 JOD");
+
+                                again_case3 = true;
+
+                            } else if (withdraw < 0) {
+                                System.out.println("");
+                                System.out.println("Amount must be greater than 0");
+
+                                again_case3 = true;
+
+                            } else {
+                                balance = balance - withdraw;
+
+                                System.out.println("");
+                                System.out.println("Withdrawal successful! ");
+                                System.out.println("New balance is: " + balance + " JOD");
+
+                                again_case3 = false;
+                            }
                         }
 
                         break;
