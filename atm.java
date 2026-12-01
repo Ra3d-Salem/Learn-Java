@@ -9,7 +9,7 @@ public class atm {
             double balance = 1000;
             int attempts = 0;
             boolean loggedIn = false;
-            boolean running = false;
+            boolean running;
 
             while (attempts < 4 && !loggedIn) {
 
@@ -50,7 +50,7 @@ public class atm {
 
             running = loggedIn;
 
-            while (running = true) {
+            while (running) {
                 System.out.println("");
                 System.out.println("*********************************");
                 System.out.println("*             Menu              *");
