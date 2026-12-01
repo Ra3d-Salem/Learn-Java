@@ -9,6 +9,7 @@ public class atm {
             double balance = 1000;
             int attempts = 0;
             boolean loggedIn = false;
+            boolean running = false;
 
             while (attempts < 4 && !loggedIn) {
 
@@ -47,7 +48,9 @@ public class atm {
                 System.out.println("*********************************");
             }
 
-            while (loggedIn) {
+            running = loggedIn;
+
+            while (running = true) {
                 System.out.println("");
                 System.out.println("*********************************");
                 System.out.println("*             Menu              *");
@@ -70,8 +73,91 @@ public class atm {
                         System.out.println("* Your balance is: " + balance + "   JOD *");
                         System.out.println("*********************************");
                         break;
+                    
+                    case 2:
+                        System.out.println("");
+                        System.out.print("Enter Amount: ");
+                        double deposit = input.nextDouble();
+
+                        if (deposit > 0.0) {
+                            balance = balance + deposit;
+
+                            System.out.println("");
+                            System.out.println("Deposit successful! ");
+                            System.out.println("New balance is: " + balance + " JOD");
+                        } else {
+                            System.out.println("");
+                            System.out.println("Invalid amount!");
+                        }
+
+                        break;
+
+                    case 3:
+                        System.out.println("");
+                        System.out.print("Enter amount: ");
+                        int withdraw = input.nextInt();
+
+                        if (withdraw > balance) {
+                            System.out.println("");
+                            System.out.println("Insufficent balance!");
+                        } else if (withdraw % 5 != 0) {
+                            System.out.println("");
+                            System.out.println("Amount must be a multiple of 5");
+                        } else if (withdraw > 500) {
+                            System.out.println("");
+                            System.out.println("Maximum withdrawal is 500 JOD");
+                        } else if (withdraw < 0) {
+                            System.out.println("");
+                            System.out.println("Amount must be greater than 0");
+                        } else {
+                            balance = balance - withdraw;
+                            System.out.println("");
+                            System.out.println("Withdrawal successful! ");
+                            System.out.println("New balance is: " + balance + " JOD");
+                        }
+
+                        break;
+
+                    case 4:
+                        System.out.println("");
+                        System.out.print("Enter your old PIN: ");
+                        int oldPIN = input.nextInt();
+
+                        System.out.println("");
+                        System.out.print("Enter your new PIN: ");
+                        int newPIN = input.nextInt();
+
+                        System.out.println("");
+                        System.out.print("Confirm new PIN: ");
+                        int confirmPIN = input.nextInt();
+
+                        if (oldPIN != userPIN) {
+                            System.out.println("");
+                            System.out.println("Wrong old PIN!");
+                        } else if (newPIN == oldPIN) {
+                            System.out.println("");
+                            System.out.println("New PIN is same old PIN!");
+                        } else if (newPIN != confirmPIN) {
+                            System.out.println("");
+                            System.out.println("PINs do not match!");
+                        } else {
+                            System.out.println("");
+                            System.out.println("PIN changed successfully");
+                        }
+
+                        break;
+
+                    case 5:
+                        System.out.println("");
+                        System.out.println("Thank you for using our ATM :)");
+
+                        running = false;
+                        break;
 
                     default:
+                        System.out.println("");
+                        System.out.println("Invalid option. Please try again.");
+
                         break;
                 }
             }
