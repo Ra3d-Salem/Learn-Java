@@ -5,12 +5,14 @@ public class atm {
 
     public static void main(String[] args) {
         try (Scanner input = new Scanner(System.in)) {
-            int userPIN = 2008;
-            double balance = 1000;
-            int attempts = 0;
-            boolean loggedIn = false;
-            boolean running;
+            int userPIN = 2008;        // Set the correct PIN for the user
+            double balance = 1000;     // Set the initial balance for the user
+            int attempts = 0;          // Initialize the number of login attempts
+            boolean loggedIn = false;  // Flag to track if the user is logged in
+            boolean running;           // Flag to track if the ATM is running
 
+            // Loop to allow the user to attempt login up to 4 times
+            // If the user enters the correct PIN, they will be logged in and the loop will exit
             while (attempts < 4 && !loggedIn) {
 
                 System.out.println("");
@@ -39,6 +41,8 @@ public class atm {
                 }
             }
 
+            // Check if the account is locked after 4 failed attempts
+            // If the user has failed to log in after 4 attempts, display a message indicating that the account is locked
             if (attempts >= 4 && !loggedIn) {
 
                 System.out.println("");
@@ -49,8 +53,7 @@ public class atm {
             }
 
             running = loggedIn;
-
-            while (running) {
+            while (running == true) {
                 System.out.println("");
                 System.out.println("*********************************");
                 System.out.println("*             Menu              *");
@@ -68,17 +71,42 @@ public class atm {
 
                 switch (choice) {
                     case 1:
-                        System.out.println("");
-                        System.out.println("*********************************");
-                        System.out.println("* Your balance is: " + balance + "   JOD *");
-                        System.out.println("*********************************");
+                        boolean running_case1 = true;
+
+                        while (running_case1 == true) {
+
+                            System.out.println("");
+                            System.out.println("*********************************");
+                            System.out.println("* Your balance is: " + balance + "   JOD *");
+                            System.out.println("*********************************");
+                            
+                            System.out.println("");
+                            System.out.println("1. Back to Menu");
+                            System.out.println("2. Exit");
+                            System.out.print("Chose: ");
+                            
+                            int menu_case1 = input.nextInt();
+                            
+                            switch (menu_case1) {
+                                case 1:
+                                    running_case1 = false;
+                                    
+                                    break;
+                            
+                                case 2:
+                                    running_case1 = false;
+                                    running = false;
+                                    break;
+                            }
+                        }
 
                         
                         break;
                     
                     case 2:
+                        boolean running_case2 = true;
                         boolean again_case2 = false;
-                        while (!again_case2) {
+                        while (again_case2 == true || running_case2 == true) {
                             System.out.println("");
                             System.out.print("Enter Amount: ");
                             double deposit = input.nextDouble();
@@ -90,8 +118,6 @@ public class atm {
                                 System.out.println("Deposit successful! ");
                                 System.out.println("New balance is: " + balance + " JOD");
 
-                                again_case2 = false;
-
                                 System.out.println("");
                                 System.out.println("1. Back to Menu");
                                 System.out.println("2. Exit");
@@ -102,10 +128,15 @@ public class atm {
                                 switch (menu_case2) {
                                     case 1:
                                         again_case2 = false;
+                                        running_case2 = false;
+                                        
                                         break;
                                 
                                     case 2:
+                                        again_case2 = false;
+                                        running_case2 = false;
                                         running = false;
+
                                         break;
                                 }
                                 
@@ -116,18 +147,27 @@ public class atm {
                                 System.out.println("");
                                 System.out.println("1. Try again");
                                 System.out.println("2. Back to Menu");
+                                System.out.println("3. Exit");
                                 System.out.print("Chose: ");
 
                                 int again_or_menu = input.nextInt();
 
                                 switch (again_or_menu) {
                                     case 1:
+                                        running_case2 = false;
                                         again_case2 = true;
+                                        
                                         break;
                                 
                                     case 2:
+                                        running_case2 = false;
                                         again_case2 = false;
+
                                         break;
+                                    case 3:
+                                        running_case2 = false;
+                                        again_case2 = false;
+                                        running = false;
                                 }
                             }
                         }
