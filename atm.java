@@ -176,8 +176,9 @@ public class atm {
                         break;
                     
                     case 3:
+                        boolean running_case3 = true;
                         boolean again_case3 = false;
-                        while (again_case3) {
+                        while (running_case3 == true || again_case3 == true) {
                             System.out.println("");
                             System.out.print("Enter amount: ");
                             int withdraw = input.nextInt();
