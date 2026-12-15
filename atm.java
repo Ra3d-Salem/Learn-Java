@@ -71,38 +71,29 @@ public class atm {
 
                 switch (choice) {
                     case 1:
-                        boolean running_case1 = true;
+                        System.out.println("");
+                        System.out.println("*********************************");
+                        System.out.println("* Your balance is: " + balance + "   JOD *");
+                        System.out.println("*********************************");
 
-                        while (running_case1 == true) {
+                        System.out.println("");
+                        System.out.println("1. Back to Menu");
+                        System.out.println("2. Exit");
+                        System.out.print("Chose: ");
 
-                            System.out.println("");
-                            System.out.println("*********************************");
-                            System.out.println("* Your balance is: " + balance + "   JOD *");
-                            System.out.println("*********************************");
-                            
-                            System.out.println("");
-                            System.out.println("1. Back to Menu");
-                            System.out.println("2. Exit");
-                            System.out.print("Chose: ");
-                            
-                            int menu_case1 = input.nextInt();
-                            
-                            switch (menu_case1) {
-                                case 1:
-                                    running_case1 = false;
-                                    
-                                    break;
-                            
-                                case 2:
-                                    running_case1 = false;
-                                    running = false;
-                                    break;
-                            }
+                        int menu_case1 = input.nextInt();
+                        switch (menu_case1) {
+                            case 1:
+
+                                break;
+
+                            case 2:
+                                running = false;
+                                break;
                         }
 
-                        
                         break;
-                    
+
                     case 2:
                         boolean running_case2 = true;
                         boolean again_case2 = false;
@@ -129,9 +120,9 @@ public class atm {
                                     case 1:
                                         again_case2 = false;
                                         running_case2 = false;
-                                        
+
                                         break;
-                                
+
                                     case 2:
                                         again_case2 = false;
                                         running_case2 = false;
@@ -139,11 +130,11 @@ public class atm {
 
                                         break;
                                 }
-                                
+
                             } else {
                                 System.out.println("");
                                 System.out.println("Invalid amount!");
-                                
+
                                 System.out.println("");
                                 System.out.println("1. Try again");
                                 System.out.println("2. Back to Menu");
@@ -156,9 +147,9 @@ public class atm {
                                     case 1:
                                         running_case2 = false;
                                         again_case2 = true;
-                                        
+
                                         break;
-                                
+
                                     case 2:
                                         running_case2 = false;
                                         again_case2 = false;
@@ -172,9 +163,8 @@ public class atm {
                             }
                         }
 
-
                         break;
-                    
+
                     case 3:
                         boolean running_case3 = true;
                         boolean again_case3 = false;
